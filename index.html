@@ -108,6 +108,47 @@ Error generating stack: `+a.message+`
   from { opacity:.32; translate:0 6px }
   to { opacity:1; translate:4px -9px }
 }
+/* Phone composition: larger accents, fewer tiny animated layers. */
+@media (max-width:760px) {
+  .welcome .dust i { max-width:none; font-size:10px !important }
+  .welcome .dust i:nth-child(4n+2) { display:none }
+  .welcome .dust i:nth-child(3n+1) { font-size:16px !important }
+  .welcome .dust i:nth-child(6n+1) { font-size:23px !important }
+  .welcome .dust i:nth-child(12n+1) { color:#82b299 }
+  .welcome .dust i:nth-child(3n) { color:#75a88f }
+  #profile .doodles {
+    display:block; height:clamp(320px,88vw,395px);
+    color:#70a28b; opacity:.85; overflow:visible;
+  }
+  #profile .doodles use:nth-of-type(2),
+  #profile .doodles use:nth-of-type(3),
+  #profile .doodles use:nth-of-type(7) { display:none }
+  #experience .journey::before, #experience .journey::after {
+    display:block; font-size:22px; top:5px; line-height:1;
+    left:calc(50% - 104px); color:#7fac95; text-shadow:15px -10px 0 white;
+  }
+  #experience .journey::after {
+    left:auto; right:calc(50% - 104px); transform:rotate(180deg);
+  }
+  #about .starlight { -webkit-mask-image:none; mask-image:none }
+  #about .starlight i { font-size:20px !important; top:5% !important }
+  #about .starlight i:nth-child(n+9) { display:none }
+  #about .starlight i:nth-child(n+5) { top:95% !important }
+  #about .starlight i:nth-child(4n+1) { left:7% !important; color:#8bb59f }
+  #about .starlight i:nth-child(4n+2) { left:29% !important; font-size:13px !important }
+  #about .starlight i:nth-child(4n+3) { left:63% !important; font-size:14px !important }
+  #about .starlight i:nth-child(4n) { left:85% !important }
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
+  .welcome .dust i { animation-duration:4.6s; --lift:20px }
+  .welcome .dust i:nth-child(odd) { animation-duration:5.6s; --sway:10px }
+  .welcome .dust i:nth-child(3n) { animation-duration:3.9s; --sway:-6px }
+  #about .starlight i { --lift:10px; animation-duration:4.5s }
+  #about .starlight i:nth-child(odd) { animation-duration:5.9s; animation-delay:-2s }
+  #profile .doodles use, #experience .journey::before, #experience .journey::after {
+    animation-duration:2.8s;
+  }
+}
 </style>
 </head>
   <body>
